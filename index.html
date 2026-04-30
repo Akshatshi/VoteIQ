@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteIQ - Interactive Election Tutor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons for modern UI icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ph-fill ph-lightning"></i>
+                <h2>Vote<span>IQ</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i class="ph ph-squares-four"></i> Dashboard
+                </button>
+                <button class="nav-item" data-tab="learn">
+                    <i class="ph ph-book-open"></i> Learn Concepts
+                </button>
+                <button class="nav-item" data-tab="flashcards">
+                    <i class="ph ph-cards"></i> Flashcards
+                </button>
+                <button class="nav-item" data-tab="timeline">
+                    <i class="ph ph-git-commit"></i> Process Timeline
+                </button>
+                <button class="nav-item" data-tab="quiz">
+                    <i class="ph ph-exam"></i> Mock Test
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-text">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">Welcome to the Indian Election Learning Portal.</p>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Tab -->
+                <section id="dashboard" class="tab-pane active">
+                    <div class="hero-card">
+                        <div class="hero-text">
+                            <h2>Understand the World's Largest Democracy</h2>
+                            <p>Dive deep into how 1.4 billion people choose their leaders. Master the concepts, test your knowledge, and ace your civics exams.</p>
+                        </div>
+                        <i class="ph-duotone ph-student hero-icon"></i>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="ph-fill ph-users-three"></i>
+                            <div class="stat-info">
+                                <h3>900M+</h3>
+                                <span>Eligible Voters</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="ph-fill ph-bank"></i>
+                            <div class="stat-info">
+                                <h3>543</h3>
+                                <span>Lok Sabha Seats</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="ph-fill ph-gavel"></i>
+                            <div class="stat-info">
+                                <h3>ECI</h3>
+                                <span>Election Commission</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Learn Concepts Tab -->
+                <section id="learn" class="tab-pane">
+                    <div id="lessons-container" class="lessons-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Flashcards Tab -->
+                <section id="flashcards" class="tab-pane">
+                    <div class="flashcard-container">
+                        <div class="flashcard" id="flashcard">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <span class="card-label">Question</span>
+                                    <p id="fc-question">Question goes here</p>
+                                    <span class="click-hint">Click to flip</span>
+                                </div>
+                                <div class="flashcard-back">
+                                    <span class="card-label">Answer</span>
+                                    <p id="fc-answer">Answer goes here</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flashcard-controls">
+                            <button id="prev-card" class="btn btn-secondary"><i class="ph ph-caret-left"></i> Previous</button>
+                            <span id="card-counter">1 / 5</span>
+                            <button id="next-card" class="btn btn-primary">Next <i class="ph ph-caret-right"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quiz Tab -->
+                <section id="quiz" class="tab-pane">
+                    <div class="quiz-container" id="quiz-container">
+                        <div class="quiz-header">
+                            <span id="quiz-progress">Question 1 of 5</span>
+                            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                        </div>
+                        <div class="quiz-question">
+                            <h3 id="quiz-q-text">Question text</h3>
+                        </div>
+                        <div class="quiz-options" id="quiz-options">
+                            <!-- Populated by JS -->
+                        </div>
+                        <button id="next-question" class="btn btn-primary hidden">Next Question</button>
+                    </div>
+
+                    <div class="quiz-result hidden" id="quiz-result">
+                        <div class="score-circle">
+                            <span id="final-score">4/5</span>
+                        </div>
+                        <h2>Quiz Complete!</h2>
+                        <p id="quiz-feedback">Great job! You have a solid understanding of the election system.</p>
+                        <button id="restart-quiz" class="btn btn-primary">Retake Quiz</button>
+                    </div>
+                </section>
+
+                <!-- Timeline Tab -->
+                <section id="timeline" class="tab-pane">
+                    <div class="timeline-container">
+                        <div class="timeline-step">
+                            <div class="step-icon"><i class="ph-fill ph-megaphone"></i></div>
+                            <div class="step-content">
+                                <h3>1. Notification</h3>
+                                <p>The President or Governor issues a notification calling upon voters to elect members. The ECI announces the schedule and the Model Code of Conduct comes into force.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-icon"><i class="ph-fill ph-file-text"></i></div>
+                            <div class="step-content">
+                                <h3>2. Filing Nominations</h3>
+                                <p>Candidates submit their nomination papers to the Returning Officer along with a security deposit and an affidavit detailing their assets and background.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-icon"><i class="ph-fill ph-magnifying-glass"></i></div>
+                            <div class="step-content">
+                                <h3>3. Scrutiny & Withdrawal</h3>
+                                <p>The Returning Officer verifies the papers. Invalid nominations are rejected. Valid candidates are given a few days to withdraw if they choose.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-icon"><i class="ph-fill ph-users-three"></i></div>
+                            <div class="step-content">
+                                <h3>4. Campaigning</h3>
+                                <p>Political parties get about two weeks to campaign. All campaigning must stop 48 hours before the polling begins to ensure a peaceful voting period.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-icon"><i class="ph-fill ph-fingerprint"></i></div>
+                            <div class="step-content">
+                                <h3>5. Polling Day</h3>
+                                <p>Voters cast their votes using EVMs. VVPAT provides a printed paper slip for verification. Indelible ink is applied to prevent double voting.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-icon"><i class="ph-fill ph-check-circle"></i></div>
+                            <div class="step-content">
+                                <h3>6. Counting & Results</h3>
+                                <p>EVMs are opened under heavy security. Votes are counted and the Returning Officer declares the winner. The party with the majority forms the government.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Chat Assistant -->
+    <div class="chatbot-widget" id="chatbot-widget">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="ph-fill ph-robot"></i>
+                <div>
+                    <h4>VoteIQ Assistant</h4>
+                    <span>Online</span>
+                </div>
+            </div>
+            <button id="close-chatbot" class="close-btn"><i class="ph ph-x"></i></button>
+        </div>
+        <div class="chatbot-body" id="widget-chat-history">
+            <!-- Messages injected here -->
+        </div>
+        <div class="chatbot-options" id="widget-chat-options">
+            <!-- Options injected here -->
+        </div>
+    </div>
+    
+    <button class="chatbot-toggle" id="chatbot-toggle">
+        <i class="ph-fill ph-chat-teardrop-dots"></i>
+    </button>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
